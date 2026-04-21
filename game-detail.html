@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Detail — NEXUS GAMES</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">⚡</div>
+      <span class="nav-logo-text">NEXUS</span>
+    </a>
+    <div class="nav-search">
+      <span class="nav-search-icon">🔍</span>
+      <input type="text" placeholder="Search games...">
+    </div>
+    <ul class="nav-menu">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="category.html?cat=action" class="nav-link">Action</a></li>
+      <li><a href="category.html?cat=puzzle" class="nav-link">Puzzle</a></li>
+      <li><a href="category.html?cat=racing" class="nav-link">Racing</a></li>
+      <li><a href="category.html?cat=adventure" class="nav-link">Adventure</a></li>
+    </ul>
+    <a href="index.html" class="nav-btn">← Back Home</a>
+    <div class="nav-hamburger"><span></span><span></span><span></span></div>
+  </nav>
+  <div class="mobile-nav">
+    <a href="index.html">🏠 Home</a>
+    <a href="category.html?cat=action">🎮 Action</a>
+    <a href="category.html?cat=puzzle">🧩 Puzzle</a>
+  </div>
+  <div class="search-results-overlay"></div>
+
+  <main class="page" id="game-detail-page">
+
+    <!-- GAME HERO -->
+    <section class="game-detail-hero">
+      <div class="hero-bg game-detail-bg"></div>
+      <div class="hero-overlay"></div>
+      <div class="game-detail-content">
+        <div class="game-detail-info">
+          <div class="hero-tag" style="margin-bottom:16px">🎮 Game Details</div>
+          <h1 class="game-detail-title">Loading...</h1>
+          <div class="game-detail-meta">
+            <div class="meta-chip rating">★ 0.0 / 5</div>
+            <div class="meta-chip category">🎮 Category</div>
+            <div class="meta-chip plays">▶ 0 plays</div>
+          </div>
+          <p class="game-detail-desc">Loading description...</p>
+        </div>
+
+        <!-- SIDEBAR -->
+        <div class="game-detail-sidebar">
+          <div class="sidebar-thumb">
+            <span style="font-size:4rem">🎮</span>
+          </div>
+          <button class="sidebar-play-btn">
+            <span>▶</span> Start Playing
+          </button>
+          <div style="margin-top:20px;padding-top:20px;border-top:1px solid var(--border-subtle);">
+            <div style="font-family:var(--font-ui);font-size:0.8rem;color:var(--text-muted);text-align:center;">
+              Free to play · No download required · Instant start
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW TO PLAY -->
+    <section class="how-to-play reveal">
+      <div class="how-to-card">
+        <h3>📖 How to Play</h3>
+        <p class="how-to-text" style="font-family:var(--font-body);font-size:1rem;color:var(--text-secondary);line-height:1.8;">Loading...</p>
+      </div>
+      <div class="how-to-card">
+        <h3>🕹️ Game Controls</h3>
+        <div class="controls-grid"></div>
+      </div>
+    </section>
+
+    <!-- SIMILAR GAMES -->
+    <section class="similar-games reveal">
+      <div class="section-header">
+        <h2 class="section-title">🎯 Similar Games</h2>
+      </div>
+      <div class="trending-grid" id="similar-grid"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2026 NEXUS Games. All rights reserved.</span>
+      <a href="index.html" style="font-family:var(--font-ui);font-size:0.85rem;color:var(--accent-cyan);">← Back to Home</a>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

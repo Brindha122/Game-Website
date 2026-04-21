@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber XO</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:#030508;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;font-family:'Courier New',monospace;color:#e8f0ff;user-select:none;}
+  h1{font-size:1.8rem;letter-spacing:4px;margin-bottom:6px;background:linear-gradient(90deg,#00f5ff,#ff006e);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;text-shadow:none;}
+  #status{font-size:1rem;letter-spacing:2px;color:#8899bb;margin-bottom:24px;min-height:24px;text-align:center;}
+  #board{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:24px;}
+  .cell{width:120px;height:120px;background:rgba(12,18,32,0.9);border:1px solid rgba(100,140,200,0.15);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:3.5rem;cursor:pointer;transition:all 0.2s;position:relative;overflow:hidden;}
+  .cell:hover:not(.taken){background:rgba(0,245,255,0.06);border-color:rgba(0,245,255,0.3);}
+  .cell.x{color:#00f5ff;text-shadow:0 0 20px #00f5ff;}
+  .cell.o{color:#ff006e;text-shadow:0 0 20px #ff006e;}
+  .cell.win{background:rgba(0,245,255,0.08);border-color:rgba(0,245,255,0.5);animation:winPulse 0.6s ease;}
+  @keyframes winPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+  #scores{display:flex;gap:40px;margin-bottom:20px;font-size:0.9rem;letter-spacing:2px;}
+  .sc{text-align:center;} .sc span{display:block;font-size:1.4rem;font-weight:bold;} .sc.x span{color:#00f5ff;} .sc.o span{color:#ff006e;} .sc.draw span{color:#ffd60a;}
+  #btns{display:flex;gap:12px;}
+  button{padding:10px 24px;border:1px solid rgba(0,245,255,0.3);border-radius:50px;background:rgba(0,245,255,0.07);color:#00f5ff;font-family:inherit;font-size:0.85rem;letter-spacing:2px;cursor:pointer;transition:0.2s;}
+  button:hover{background:rgba(0,245,255,0.15);box-shadow:0 0 20px rgba(0,245,255,0.2);}
+  #mode{font-size:0.75rem;color:#445577;margin-top:14px;letter-spacing:1px;}
+</style>
+</head>
+<body>
+<h1>⚔️ CYBER XO</h1>
+<div id="status">Press New Game to start</div>
+<div id="scores">
+  <div class="sc x"><span id="sx">0</span>X Wins</div>
+  <div class="sc draw"><span id="sd">0</span>Draws</div>
+  <div class="sc o"><span id="so">0</span>O Wins</div>
+</div>
+<div id="board"></div>
+<div id="btns">
+  <button onclick="newGame()">New Game</button>
+  <button onclick="toggleAI()">Mode: <span id="modeLabel">vs Human</span></button>
+</div>
+<div id="mode">Click a cell to place your mark</div>
+<script>
+let board=Array(9).fill(''),current='X',gameOver=false,vsAI=false;
+let scores={X:0,O:0,D:0};
+const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+const boardEl=document.getElementById('board'),statusEl=document.getElementById('status');
+
+function buildBoard(){
+  boardEl.innerHTML='';
+  board.forEach((_,i)=>{
+    const c=document.createElement('div');
+    c.className='cell'+(board[i]?' taken':'');
+    if(board[i]) c.classList.add(board[i].toLowerCase());
+    c.textContent=board[i]==='X'?'✕':board[i]==='O'?'○':'';
+    c.addEventListener('click',()=>play(i));
+    boardEl.appendChild(c);
+  });
+}
+
+function play(i){
+  if(gameOver||board[i]) return;
+  board[i]=current;
+  buildBoard();
+  const w=checkWin();
+  if(w){highlight(w);scores[current]++;updateScores();statusEl.textContent=`${current==='X'?'✕ X':'○ O'} WINS! 🎉`;gameOver=true;return;}
+  if(board.every(c=>c)){scores.D++;updateScores();statusEl.textContent='DRAW! 🤝';gameOver=true;return;}
+  current=current==='X'?'O':'X';
+  statusEl.textContent=`${current==='X'?'✕ X':'○ O'} Turn`;
+  if(vsAI&&current==='O') setTimeout(aiMove,400);
+}
+
+function aiMove(){
+  if(gameOver) return;
+  let best=-Infinity,move=0;
+  board.forEach((_,i)=>{if(!board[i]){board[i]='O';const s=minimax(board,'X',0);board[i]='';if(s>best){best=s;move=i;}}});
+  play(move);
+}
+
+function minimax(b,turn,depth){
+  const w=checkWinFor(b);
+  if(w==='O') return 10-depth;
+  if(w==='X') return depth-10;
+  if(b.every(c=>c)) return 0;
+  const scores=[];
+  b.forEach((_,i)=>{if(!b[i]){b[i]=turn;scores.push(minimax(b,turn==='X'?'O':'X',depth+1));b[i]='';}});
+  return turn==='O'?Math.max(...scores):Math.min(...scores);
+}
+
+function checkWinFor(b){
+  for(const [a,bl,c] of wins) if(b[a]&&b[a]===b[bl]&&b[a]===b[c]) return b[a];
+  return null;
+}
+
+function checkWin(){
+  for(const combo of wins) if(board[combo[0]]&&board[combo[0]]===board[combo[1]]&&board[combo[0]]===board[combo[2]]) return combo;
+  return null;
+}
+
+function highlight(combo){
+  const cells=boardEl.querySelectorAll('.cell');
+  combo.forEach(i=>cells[i].classList.add('win'));
+}
+
+function updateScores(){
+  document.getElementById('sx').textContent=scores.X;
+  document.getElementById('so').textContent=scores.O;
+  document.getElementById('sd').textContent=scores.D;
+}
+
+function newGame(){
+  board=Array(9).fill('');current='X';gameOver=false;
+  statusEl.textContent='✕ X Turn';buildBoard();
+  if(vsAI&&current==='O') setTimeout(aiMove,400);
+}
+
+function toggleAI(){
+  vsAI=!vsAI;
+  document.getElementById('modeLabel').textContent=vsAI?'vs AI':'vs Human';
+  newGame();
+}
+
+buildBoard();statusEl.textContent='✕ X Turn';
+</script>
+</body>
+</html>

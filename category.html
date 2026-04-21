@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Category — NEXUS GAMES</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">⚡</div>
+      <span class="nav-logo-text">NEXUS</span>
+    </a>
+    <div class="nav-search">
+      <span class="nav-search-icon">🔍</span>
+      <input type="text" placeholder="Search games...">
+    </div>
+    <ul class="nav-menu">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="category.html?cat=action" class="nav-link">Action</a></li>
+      <li><a href="category.html?cat=puzzle" class="nav-link">Puzzle</a></li>
+      <li><a href="category.html?cat=racing" class="nav-link">Racing</a></li>
+      <li><a href="category.html?cat=adventure" class="nav-link">Adventure</a></li>
+    </ul>
+    <a href="index.html" class="nav-btn">← Back Home</a>
+    <div class="nav-hamburger"><span></span><span></span><span></span></div>
+  </nav>
+  <div class="mobile-nav">
+    <a href="index.html">🏠 Home</a>
+    <a href="category.html?cat=action">🎮 Action</a>
+    <a href="category.html?cat=puzzle">🧩 Puzzle</a>
+    <a href="category.html?cat=racing">🏎️ Racing</a>
+    <a href="category.html?cat=adventure">🗺️ Adventure</a>
+    <a href="category.html?cat=xo">⚔️ XO</a>
+    <a href="category.html?cat=computer">💻 Computer</a>
+  </div>
+  <div class="search-results-overlay"></div>
+
+  <main class="page" id="category-page">
+
+    <!-- CATEGORY BANNER -->
+    <section class="cat-banner">
+      <div class="cat-banner-bg"></div>
+      <div class="cat-banner-overlay"></div>
+      <div class="cat-banner-content">
+        <nav class="cat-banner-breadcrumb">
+          <a href="index.html">Home</a>
+          <span>›</span>
+          <span>Categories</span>
+          <span>›</span>
+          <span class="cat-banner-title-text" style="color:var(--text-primary)">Loading...</span>
+        </nav>
+        <h1 class="cat-banner-title">
+          <span class="cat-banner-icon"></span>
+          <span class="cat-banner-title-text"></span>
+        </h1>
+        <p class="cat-banner-count"></p>
+      </div>
+    </section>
+
+    <!-- FILTER CHIPS -->
+    <section class="section-sm" style="padding-bottom:8px">
+      <div style="margin-bottom:16px">
+        <h3 style="font-family:var(--font-ui);font-size:0.85rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:12px;">Browse by Category</h3>
+        <div id="cat-chips" style="display:flex;flex-wrap:wrap;gap:10px;"></div>
+      </div>
+    </section>
+
+    <!-- GAMES GRID -->
+    <section class="section reveal" style="padding-top:24px">
+      <div class="section-header">
+        <h2 class="section-title">🎮 All Games</h2>
+      </div>
+      <div class="cat-games-grid" id="cat-games-grid"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2026 NEXUS Games. All rights reserved.</span>
+      <a href="index.html" style="font-family:var(--font-ui);font-size:0.85rem;color:var(--accent-cyan);">← Back to Home</a>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS GAMES — Play Free Online Games</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">⚡</div>
+      <span class="nav-logo-text">NEXUS</span>
+    </a>
+    <div class="nav-search">
+      <span class="nav-search-icon">🔍</span>
+      <input type="text" placeholder="Search games...">
+    </div>
+    <ul class="nav-menu">
+      <li><a href="index.html" class="nav-link active">Home</a></li>
+      <li><a href="category.html?cat=action" class="nav-link">Action</a></li>
+      <li><a href="category.html?cat=puzzle" class="nav-link">Puzzle</a></li>
+      <li><a href="category.html?cat=racing" class="nav-link">Racing</a></li>
+      <li><a href="category.html?cat=adventure" class="nav-link">Adventure</a></li>
+    </ul>
+    <a href="#" class="nav-btn">Play Now</a>
+    <div class="nav-hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+  <div class="mobile-nav">
+    <a href="index.html">🏠 Home</a>
+    <a href="category.html?cat=action">🎮 Action</a>
+    <a href="category.html?cat=puzzle">🧩 Puzzle</a>
+    <a href="category.html?cat=racing">🏎️ Racing</a>
+    <a href="category.html?cat=adventure">🗺️ Adventure</a>
+    <a href="category.html?cat=xo">⚔️ XO</a>
+    <a href="category.html?cat=computer">💻 Computer</a>
+  </div>
+  <div class="search-results-overlay"></div>
+
+  <main class="page" id="home-page">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-overlay-right"></div>
+      <div class="hero-content">
+        <div class="hero-tag">⚡ Featured Game</div>
+        <h1 class="hero-title">Loading<span>...</span></h1>
+        <p class="hero-desc">Loading game info...</p>
+        <div class="hero-meta">
+          <div class="hero-rating">
+            <span class="stars">★★★★★</span>
+            <span class="rating-num" id="hero-rating">4.8</span>
+          </div>
+          <div class="hero-plays">
+            <span id="hero-plays">2.4M</span> players
+          </div>
+          <div class="meta-chip category" id="hero-cat" style="display:inline-flex;align-items:center;gap:6px;font-family:var(--font-ui);font-size:0.85rem;font-weight:600;padding:4px 12px;border-radius:50px;background:rgba(0,245,255,0.1);color:var(--accent-cyan);border:1px solid rgba(0,245,255,0.2);">Action</div>
+        </div>
+        <div class="hero-actions">
+          <button class="btn-primary" id="hero-play-btn">▶ Play Now</button>
+          <a href="#trending" class="btn-secondary">🔥 View Trending</a>
+        </div>
+      </div>
+      <div class="hero-dots"></div>
+    </section>
+
+    <!-- POPULAR GAMES SLIDER -->
+    <section class="section reveal">
+      <div class="section-header">
+        <h2 class="section-title">🔥 Recently Popular</h2>
+        <a href="category.html?cat=action" class="section-link">View All →</a>
+      </div>
+      <div class="slider-wrapper">
+        <button class="slider-arrow slider-arrow-left">‹</button>
+        <div class="slider-track" id="popular-track"></div>
+        <button class="slider-arrow slider-arrow-right">›</button>
+      </div>
+    </section>
+
+    <div class="glow-divider"></div>
+
+    <!-- CATEGORIES -->
+    <section class="section reveal">
+      <div class="section-header">
+        <h2 class="section-title">🎯 Game Categories</h2>
+      </div>
+      <div class="categories-grid" id="categories-grid"></div>
+    </section>
+
+    <div class="glow-divider"></div>
+
+    <!-- TRENDING GAMES -->
+    <section class="section reveal" id="trending">
+      <div class="section-header">
+        <h2 class="section-title">🏆 Trending Games</h2>
+        <a href="category.html?cat=action" class="section-link">See All →</a>
+      </div>
+      <div class="trending-grid" id="trending-grid"></div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="nav-logo-icon" style="width:34px;height:34px;font-size:16px;">⚡</div>
+          <span class="footer-logo-text">NEXUS</span>
+        </div>
+        <p class="footer-tagline">The ultimate destination for free online games. Play hundreds of games instantly — no downloads, no sign-up required.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="category.html?cat=action">🎮 Action</a></li>
+          <li><a href="category.html?cat=puzzle">🧩 Puzzle</a></li>
+          <li><a href="category.html?cat=racing">🏎️ Racing</a></li>
+          <li><a href="category.html?cat=adventure">🗺️ Adventure</a></li>
+          <li><a href="category.html?cat=xo">⚔️ XO Games</a></li>
+          <li><a href="category.html?cat=computer">💻 Computer</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="#">New Games</a></li>
+          <li><a href="#">Top Rated</a></li>
+          <li><a href="#">Most Played</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2026 NEXUS Games. Built for gamers, by gamers.</span>
+      <span class="footer-copy" style="color:var(--accent-cyan);">⚡ Play Free. Play Now.</span>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

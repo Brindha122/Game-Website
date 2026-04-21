@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Play — NEXUS GAMES</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="page play-page" id="play-page">
+
+    <!-- TOP BAR -->
+    <div class="play-topbar">
+      <a href="index.html" style="display:flex;align-items:center;gap:6px;font-family:var(--font-display);font-size:0.85rem;font-weight:900;background:linear-gradient(90deg,var(--accent-cyan),var(--accent-violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:2px;flex-shrink:0;">⚡ NEXUS</a>
+      <span style="color:var(--text-muted);font-size:1rem">›</span>
+      <span class="play-game-name">Loading...</span>
+      <div class="play-controls">
+        <button class="play-btn exit-btn">✕ Exit Game</button>
+        <button class="play-btn fullscreen-btn">⛶ Fullscreen</button>
+      </div>
+    </div>
+
+    <!-- GAME IFRAME -->
+    <div class="play-iframe-wrap">
+      <iframe id="game-iframe" src="" allowfullscreen title="Game Player" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
+    </div>
+
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

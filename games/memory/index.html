@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memory Matrix</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:#030508;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;font-family:'Courier New',monospace;color:#e8f0ff;user-select:none;}
+  h1{font-size:1.8rem;letter-spacing:4px;margin-bottom:6px;background:linear-gradient(90deg,#7c3aed,#00f5ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+  #stats{display:flex;gap:32px;margin-bottom:20px;font-size:0.9rem;letter-spacing:2px;}
+  #stats span{color:#8899bb;} #stats b{color:#7c3aed;}
+  #grid{display:grid;gap:10px;margin-bottom:24px;}
+  .card{width:90px;height:90px;cursor:pointer;perspective:600px;position:relative;}
+  .card-inner{width:100%;height:100%;transition:transform 0.5s;transform-style:preserve-3d;position:relative;}
+  .card.flipped .card-inner,.card.matched .card-inner{transform:rotateY(180deg);}
+  .card-front,.card-back{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;display:flex;align-items:center;justify-content:center;}
+  .card-front{background:rgba(12,18,32,0.95);border:1px solid rgba(124,58,237,0.25);font-size:1.5rem;color:#445577;box-shadow:inset 0 0 20px rgba(124,58,237,0.05);}
+  .card-front::before{content:'?';font-size:1.8rem;color:rgba(124,58,237,0.3);}
+  .card-back{background:rgba(20,12,40,0.95);border:1px solid rgba(124,58,237,0.5);font-size:2.5rem;transform:rotateY(180deg);box-shadow:0 0 20px rgba(124,58,237,0.2);}
+  .card.matched .card-back{border-color:rgba(0,255,136,0.5);background:rgba(0,40,20,0.8);box-shadow:0 0 25px rgba(0,255,136,0.3);}
+  #msg{font-size:1rem;letter-spacing:2px;color:#ffd60a;min-height:24px;text-align:center;margin-bottom:16px;}
+  #btns{display:flex;gap:12px;}
+  button{padding:10px 24px;border:1px solid rgba(124,58,237,0.4);border-radius:50px;background:rgba(124,58,237,0.08);color:#7c3aed;font-family:inherit;font-size:0.85rem;letter-spacing:2px;cursor:pointer;transition:0.2s;}
+  button:hover{background:rgba(124,58,237,0.18);box-shadow:0 0 20px rgba(124,58,237,0.25);}
+</style>
+</head>
+<body>
+<h1>🧠 MEMORY MATRIX</h1>
+<div id="stats">
+  <span>MOVES <b id="moves">0</b></span>
+  <span>PAIRS <b id="pairs">0</b></span>
+  <span>TIME <b id="timer">0:00</b></span>
+</div>
+<div id="grid"></div>
+<div id="msg"></div>
+<div id="btns">
+  <button onclick="newGame(4)">4×4 Easy</button>
+  <button onclick="newGame(6)">6×6 Hard</button>
+</div>
+<script>
+const emojis=['🔥','⚡','🎮','🚀','💎','🌟','🎯','🏆','🎸','🦋','🐉','🌈','🔮','💫','🎪','🎭','🤖','👾'];
+let cards=[],flipped=[],matched=0,moves=0,lock=false,size=4,startTime,timerInt;
+
+function newGame(s=4){
+  size=s;clearInterval(timerInt);startTime=null;moves=0;matched=0;flipped=[];lock=false;
+  document.getElementById('moves').textContent=0;
+  document.getElementById('pairs').textContent=`0/${size*size/2}`;
+  document.getElementById('timer').textContent='0:00';
+  document.getElementById('msg').textContent='';
+
+  const pool=emojis.slice(0,size*size/2);
+  cards=[...pool,...pool].sort(()=>Math.random()-0.5);
+
+  const grid=document.getElementById('grid');
+  grid.style.gridTemplateColumns=`repeat(${size},1fr)`;
+  grid.innerHTML='';
+  cards.forEach((emoji,i)=>{
+    const card=document.createElement('div');
+    card.className='card';
+    card.dataset.idx=i;
+    card.innerHTML=`<div class="card-inner"><div class="card-front"></div><div class="card-back">${emoji}</div></div>`;
+    card.addEventListener('click',()=>flip(card,i,emoji));
+    grid.appendChild(card);
+  });
+}
+
+function flip(card,i,emoji){
+  if(lock||card.classList.contains('flipped')||card.classList.contains('matched')) return;
+  if(!startTime){startTime=Date.now();timerInt=setInterval(updateTimer,1000);}
+  card.classList.add('flipped');
+  flipped.push({card,i,emoji});
+  if(flipped.length===2){
+    moves++;document.getElementById('moves').textContent=moves;
+    lock=true;
+    if(flipped[0].emoji===flipped[1].emoji){
+      setTimeout(()=>{
+        flipped.forEach(f=>f.card.classList.add('matched'));
+        flipped=[];lock=false;matched++;
+        document.getElementById('pairs').textContent=`${matched}/${size*size/2}`;
+        if(matched===size*size/2){clearInterval(timerInt);document.getElementById('msg').innerHTML=`🎉 SOLVED in ${moves} moves!`;}
+      },400);
+    } else {
+      setTimeout(()=>{
+        flipped.forEach(f=>f.card.classList.remove('flipped'));
+        flipped=[];lock=false;
+      },900);
+    }
+  }
+}
+
+function updateTimer(){
+  const s=Math.floor((Date.now()-startTime)/1000);
+  document.getElementById('timer').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+}
+
+newGame(4);
+</script>
+</body>
+</html>

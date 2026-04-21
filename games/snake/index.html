@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neon Snake</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#030508; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:100vh; font-family:'Courier New',monospace; color:#00f5ff; }
+  h1 { font-size:1.8rem; letter-spacing:4px; margin-bottom:8px; text-shadow:0 0 20px #00f5ff; }
+  #score-bar { display:flex; gap:40px; margin-bottom:20px; font-size:1rem; letter-spacing:2px; }
+  #score-bar span { color:#8899bb; } #score-bar b { color:#00f5ff; }
+  canvas { border:1px solid rgba(0,245,255,0.3); border-radius:4px; box-shadow:0 0 40px rgba(0,245,255,0.15); }
+  #msg { margin-top:20px; font-size:1rem; letter-spacing:2px; color:#ffd60a; min-height:24px; text-align:center; }
+  #controls { margin-top:16px; font-size:0.75rem; color:#445577; letter-spacing:1px; }
+</style>
+</head>
+<body>
+<h1>🐍 NEON SNAKE</h1>
+<div id="score-bar">
+  <span>SCORE <b id="score">0</b></span>
+  <span>BEST <b id="best">0</b></span>
+  <span>LENGTH <b id="length">1</b></span>
+</div>
+<canvas id="c" width="520" height="520"></canvas>
+<div id="msg">Press ENTER or Space to Start</div>
+<div id="controls">WASD / Arrow Keys to move · Space = Pause · R = Restart</div>
+<script>
+const c=document.getElementById('c'),ctx=c.getContext('2d');
+const SZ=20,COLS=26,ROWS=26;
+const scoreEl=document.getElementById('score'),bestEl=document.getElementById('best'),lenEl=document.getElementById('length'),msgEl=document.getElementById('msg');
+let snake,dir,nextDir,food,score,best=0,state='idle',loop;
+
+const cellX=col=>col*SZ, cellY=row=>row*SZ;
+
+function newGame(){
+  snake=[{x:13,y:13},{x:12,y:13},{x:11,y:13}];
+  dir={x:1,y:0}; nextDir={x:1,y:0};
+  score=0; placeFood(); state='running';
+  msgEl.textContent='';
+  clearInterval(loop); loop=setInterval(tick,130);
+}
+
+function placeFood(){
+  let pos;
+  do { pos={x:Math.floor(Math.random()*COLS),y:Math.floor(Math.random()*ROWS)}; }
+  while(snake.some(s=>s.x===pos.x&&s.y===pos.y));
+  food=pos;
+}
+
+function tick(){
+  dir=nextDir;
+  const head={x:snake[0].x+dir.x, y:snake[0].y+dir.y};
+  if(head.x<0||head.x>=COLS||head.y<0||head.y>=ROWS||snake.some(s=>s.x===head.x&&s.y===head.y)){
+    gameOver(); return;
+  }
+  snake.unshift(head);
+  if(head.x===food.x&&head.y===food.y){
+    score+=10; if(score>best){best=score;bestEl.textContent=best;}
+    placeFood();
+  } else { snake.pop(); }
+  scoreEl.textContent=score; lenEl.textContent=snake.length;
+  draw();
+}
+
+function gameOver(){
+  clearInterval(loop); state='over';
+  msgEl.innerHTML='💀 GAME OVER — <span style="color:#00f5ff">Press ENTER to Retry</span>';
+}
+
+function draw(){
+  ctx.fillStyle='#030508'; ctx.fillRect(0,0,c.width,c.height);
+  // grid
+  ctx.strokeStyle='rgba(0,245,255,0.04)'; ctx.lineWidth=0.5;
+  for(let i=0;i<=COLS;i++){ctx.beginPath();ctx.moveTo(i*SZ,0);ctx.lineTo(i*SZ,c.height);ctx.stroke();}
+  for(let i=0;i<=ROWS;i++){ctx.beginPath();ctx.moveTo(0,i*SZ);ctx.lineTo(c.width,i*SZ);ctx.stroke();}
+  // food
+  ctx.shadowBlur=20; ctx.shadowColor='#ffd60a';
+  ctx.fillStyle='#ffd60a';
+  ctx.beginPath(); ctx.arc(cellX(food.x)+SZ/2,cellY(food.y)+SZ/2,SZ/2-3,0,Math.PI*2); ctx.fill();
+  ctx.shadowBlur=0;
+  // snake
+  snake.forEach((seg,i)=>{
+    const t=i/snake.length;
+    ctx.shadowBlur=i===0?24:8;
+    ctx.shadowColor=i===0?'#00f5ff':'#7c3aed';
+    ctx.fillStyle=i===0?'#00f5ff':`hsl(${180+t*120},100%,${60-t*20}%)`;
+    const pad=i===0?1:2;
+    ctx.fillRect(cellX(seg.x)+pad,cellY(seg.y)+pad,SZ-pad*2,SZ-pad*2);
+  });
+  ctx.shadowBlur=0;
+}
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'||e.key==='Return'){if(state==='idle'||state==='over')newGame();return;}
+  if(e.key===' '){e.preventDefault();if(state==='running'){clearInterval(loop);state='paused';msgEl.textContent='⏸ PAUSED';}else if(state==='paused'){state='running';loop=setInterval(tick,130);msgEl.textContent='';} return;}
+  if(e.key==='r'||e.key==='R'){newGame();return;}
+  const moves={'ArrowUp':{x:0,y:-1},'ArrowDown':{x:0,y:1},'ArrowLeft':{x:-1,y:0},'ArrowRight':{x:1,y:0},'w':{x:0,y:-1},'s':{x:0,y:1},'a':{x:-1,y:0},'d':{x:1,y:0},'W':{x:0,y:-1},'S':{x:0,y:1},'A':{x:-1,y:0},'D':{x:1,y:0}};
+  const m=moves[e.key];
+  if(m&&!(m.x===-dir.x&&m.y===-dir.y)){nextDir=m;e.preventDefault();}
+});
+
+// Draw initial screen
+ctx.fillStyle='#030508'; ctx.fillRect(0,0,c.width,c.height);
+ctx.fillStyle='rgba(0,245,255,0.05)';
+ctx.font='bold 48px Courier New'; ctx.textAlign='center';
+ctx.fillStyle='rgba(0,245,255,0.15)'; ctx.fillText('🐍',c.width/2,c.height/2-20);
+ctx.font='16px Courier New'; ctx.fillStyle='rgba(0,245,255,0.4)';
+ctx.fillText('PRESS ENTER TO START',c.width/2,c.height/2+30);
+</script>
+</body>
+</html>
